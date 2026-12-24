@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cash Tickets by Branch</title>
+<title>Outstanding SEED Cash Tickets by Branch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
 <style>
@@ -155,7 +155,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 <div class="ct">
   <header class="ct-head" id="header">
     <div class="ct-note" id="export-date"></div>
-    <h1 class="ct-title">Outstanding Cash Tickets by Branch</h1>
+    <h1 class="ct-title">Outstanding SEED Cash Tickets by Branch</h1>
     <p class="ct-lede" data-read lang="en">There are <b data-draw="lede-total" data-source="totals" data-field="total" data-row="0">—</b> outstanding tickets across <b data-draw="lede-branches" data-source="totals" data-field="branches" data-row="0">—</b> branches, and <b data-draw="lede-outside" data-source="totals" data-field="outside" data-row="0">—</b> are outside the 5-business-day KPI. <span data-draw="lede-lead">—</span></p>
   <p class="ct-note">Both exports agree across all 29 branches. Queue status was not included in this export.</p></header>
 
@@ -217,6 +217,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
             <th data-field="LoadedAt">Loaded</th>
             <th data-field="BusinessDays" class="num">Business days</th>
             <th data-field="KPIStatus">KPI</th>
+            <th data-field="CashCountType">Cash Count Type</th>
             <th data-field="PaymentMethod">Payment method</th>
           </tr>
         </thead>
@@ -416,6 +417,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
       tr.append('td').text((r) => (r.LoadedAt || '').slice(0, 16));
       tr.append('td').attr('class', 'num').text((r) => r.BusinessDays);
       tr.append('td').append('span').attr('class', (r) => 'ct-pill ' + (num(r.BusinessDays) > KPI_DAYS ? 'bad' : 'ok')).text((r) => r.KPIStatus || '');
+      tr.append('td').text((r) => (r.CashCountType || r['Cash Count Type'] || '').trim() || 'Not provided');
       tr.append('td').text((r) => r.PaymentMethod);
       return tr;
     });
